@@ -1,0 +1,758 @@
+/* Global reset and base font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Navbar styles */
+.top-nav {
+    background-color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* NEW: Makes the header stick to the top on scroll */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: #4a4a4a;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-right input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* NEW: Container for the cart icon and the new preview */
+.cart-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    font-size: 1.3rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: #333;
+}
+
+/* NEW: Styles for the floating cart preview window */
+.cart-preview {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Position it right below the cart icon */
+    right: 0;
+    width: 320px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    padding: 15px;
+    z-index: 1001;
+}
+
+/* NEW: Show the preview when hovering over the container */
+.cart-icon-container:hover .cart-preview {
+    display: block;
+}
+
+.cart-preview-items {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.cart-preview-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.cart-preview-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cart-preview-item-info {
+    flex-grow: 1;
+}
+
+.cart-preview-item-info span {
+    display: block;
+}
+
+.cart-preview-footer {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.cart-preview-footer .total {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.cart-preview-footer .view-cart-btn {
+    text-decoration: none;
+    background-color: #0f172a;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: block;
+    width: 100%;
+}
+
+/* NEW: Class for the product image clone during animation */
+.fly-to-cart {
+    position: fixed;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 9999;
+    transition: all 1s ease;
+}
+
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-photo {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.logout-btn {
+    padding: 5px 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.user-info img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+
+.user-info button {
+    padding: 5px 10px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hero section */
+.hero {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+#quote {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.shop-btn {
+    background-color: white;
+    color: #0f172a;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.shop-btn:hover {
+    background-color: #ccc;
+}
+
+/* Products */
+main {
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.product {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 240px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 380px;
+    overflow: hidden;
+    position: relative; /* This line anchors the heart icon */
+}
+
+.product:hover {
+    transform: scale(1.03);
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product h3 {
+    margin: 10px 0 5px;
+}
+
+.product p {
+    margin-bottom: 10px;
+}
+
+.product button {
+    margin-top: auto;
+    background-color: #0f172a;
+    color: white;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Admin Controls */
+#admin-panel {
+    max-width: 400px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+#admin-panel h3 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#admin-panel input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#admin-panel button {
+    background-color: #0f172a;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Cart sidebar */
+#cart-section {
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: white;
+    height: 100%;
+    width: 300px;
+    padding: 20px;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    overflow-y: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================================================= */
+/* NEW: Consolidated and Final Styles for All Modals */
+/* ================================================= */
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  align-items: center;
+  justify-content: center;
+}
+
+/* This is the key fix: !important ensures this rule wins */
+.modal.show {
+  display: flex !important;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  width: 350px;
+  position: relative;
+}
+
+/* Checkmark animation styles */
+.checkmark {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: #fff;
+  stroke-miterlimit: 10;
+  margin: 10px auto 20px;
+  box-shadow: inset 0px 0px 0px #7ac142;
+  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: #7ac142;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scale {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+@keyframes fill {
+  100% {
+    box-shadow: inset 0px 0px 0px 30px #7ac142;
+  }
+}
+
+/* footer */
+.footer {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-color: #0f172a;
+    color: white;
+    padding: 40px 20px 20px;
+}
+
+/* Styles for the Cart Page Layout */
+.cart-page-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.cart-page-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cart-content {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.cart-items-list {
+    flex: 2; /* Takes up 2/3 of the space */
+    min-width: 400px;
+}
+
+.order-summary-box {
+    flex: 1; /* Takes up 1/3 of the space */
+    background-color: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content; /* So it doesn't stretch */
+}
+
+.order-summary-box h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.order-summary-box p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.order-summary-box button {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* NEW: Styles for individual cart items to make them compact and clean */
+#cart-items {
+    list-style: none;
+    padding: 0;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds space between image and info */
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* This is the fix for the large image */
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.cart-item-info {
+    flex-grow: 1; /* Allows info to take available space */
+}
+
+.cart-item-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+}
+
+.cart-item-info p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* This container will push buttons to the right */
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Styles for the quantity display */
+.cart-item-actions span {
+    font-weight: 500;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* NEW: Nicer styling for the + and - buttons */
+.quantity-btn {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%; /* Makes them circular */
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.quantity-btn:hover {
+    background-color: #e2e8f0;
+}
+
+/* NEW: Cleaner "link-style" remove button */
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ef4444; /* Red color for removal action */
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 5px;
+}
+
+.remove-btn:hover {
+    text-decoration: underline;
+}
+
+/* NEW: Styles for making product cards clickable */
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product .product-actions {
+    padding: 0 15px 15px; /* Match product padding */
+}
+
+.product .delete-btn {
+    margin-top: 5px;
+    background: #dc2626;
+    color: white;
+}
+
+
+/* NEW: Styles for the Product Detail Page */
+#product-detail-container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.product-detail-layout {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.product-detail-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.product-detail-image img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.product-detail-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.product-detail-info h1 {
+    margin-top: 0;
+    font-size: 2.2rem;
+}
+
+.product-detail-info .product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 15px 0;
+}
+
+.product-detail-info .product-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.product-detail-info .add-to-cart-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.product-detail-info .add-to-cart-btn:hover {
+    background-color: #334155;
+}
+
+/* NEW: Styles for the Wishlist Feature */
+.product {
+    position: relative; /* Required for positioning the icon */
+}
+
+.wishlist-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem; /* Makes the heart icon bigger */
+    cursor: pointer;
+    color: #ccc; /* Default color for an unsaved item */
+    transition: color 0.2s, transform 0.2s;
+}
+
+.wishlist-icon:hover {
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* This class will be added by JavaScript when an item is saved */
+.wishlist-icon.saved {
+    color: #ef4444; /* Red color for a saved item */
+}
+
+
+/* ========================================= */
+/* RESPONSIVE MEDIA QUERIES         */
+/* ========================================= */
+
+/* --- For screens smaller than 768px (tablets and phones) --- */
+@media (max-width: 768px) {
+
+    /* Show the hamburger menu icon */
+    .menu-toggle {
+        display: block;
+        /* Make it visible on small screens */
+        order: 3;
+        /* Change its order to appear after the cart */
+    }
+
+    /* Hide the original navigation links */
+    .nav-links {
+        display: none;
+        /* Hide the links by default */
+        position: absolute;
+        top: 60px;
+        /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        flex-direction: column;
+        /* Stack links vertically */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* This class is added by your JavaScript on click */
+    .nav-links.active {
+        display: flex;
+        /* Show the menu when active */
+    }
+
+    .nav-links li {
+        text-align: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* Adjust the right-side elements for better spacing */
+    .nav-right {
+        order: 2;
+        /* Make the right section come before the hamburger */
+    }
+
+    /* Hide the text part of the user info to save space */
+    .user-info .user-name,
+    .user-info .logout-btn {
+        display: none;
+    }
+}
+
+/* --- For very small screens (phones) --- */
+@media (max-width: 480px) {
+
+    /* Hide the search bar on the smallest screens to prevent clutter */
+    .nav-right input,
+    .nav-right button {
+        display: none;
+    }
+
+    /* Make the logo slightly smaller */
+    .logo {
+        font-size: 1.2rem;
+    }
+}

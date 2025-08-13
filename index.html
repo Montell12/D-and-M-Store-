@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D & M Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="top-nav">
+      <div class="logo">🛍️ <strong>D & M Store</strong></div>
+
+      <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+        ☰
+        </button>
+
+      <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="wishlist.html">Wishlist</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+      <div class="nav-right">
+        <input type="text" id="search" placeholder="Search products..." />
+        <button onclick="searchProducts()">🔍</button>
+
+        <div class="user-info">
+          <img id="userPhoto" src="images/avatar.png" alt="User" class="user-photo">
+          <span id="userName" class="user-name"></span>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+
+
+        <div class="cart-icon-container">
+          <a href="cart.html" class="icon">🛒 <span id="cart-count">0</span></a>
+          
+          <div id="cart-preview" class="cart-preview">
+            <div id="cart-preview-items" class="cart-preview-items">
+              <p>Your cart is empty.</p>
+            </div>
+            <div class="cart-preview-footer">
+              <p class="total" id="cart-preview-total">Total: GH₵0</p>
+              <a href="cart.html" class="view-cart-btn">View Cart & Checkout</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Welcome to D & M Store</h2>
+    <p>Discover a unique collection of fashion, tech, and lifestyle products curated just for you.</p>
+    <button class="shop-btn"
+      onclick="document.getElementById('product-list-section').scrollIntoView({behavior: 'smooth'})">Start Shopping
+      →</button>
+  </section>
+
+  <section id="product-list-section" style="text-align: center; padding: 40px 20px;">
+    <h2>Our Best-Selling Products</h2>
+    <p>Quality. Style. Affordability. Explore what's trending now!</p>
+    <main id="product-list"></main>
+  </section>
+
+  <div id="admin-panel" class="hidden">
+    <h3>Add New Product</h3>
+    <input type="text" id="new-name" placeholder="Product Name" />
+    <input type="number" id="new-price" placeholder="Price" />
+    <input type="text" id="new-image" placeholder="Image Path (e.g., images/item.jpg)" />
+    <button onclick="addProduct()">Add Product</button>
+  </div>
+
+  <section id="about" style="background-color: #fff; padding: 40px 20px; text-align: center;">
+    <h2>About D and M Store</h2>
+    <p style="max-width: 800px; margin: auto;">
+      At D and M Store, we believe in empowering individuals with style and comfort. Our collection ranges from modern
+      fashion pieces to essential tech gadgets. We source quality, affordable products for trendsetters like you.
+    </p>
+  </section>
+
+  <section id="contact" style="padding: 40px 20px; background: #f9fafb; text-align: center;">
+    <h2>Contact Us</h2>
+    <p>Have questions or feedback? We'd love to hear from you.</p>
+    <form id="contact-form" style="max-width: 500px; margin: 20px auto;">
+      <input type="text" placeholder="Your Name" required style="padding: 10px; width: 100%; margin-bottom: 10px;" />
+      <input type="email" placeholder="Your Email" required style="padding: 10px; width: 100%; margin-bottom: 10px;" />
+      <textarea placeholder="Your Message" rows="4" required
+        style="padding: 10px; width: 100%; margin-bottom: 10px;"></textarea>
+      <button type="submit"
+        style="padding: 10px 20px; background: #0f172a; color: white; border: none; border-radius: 5px;">Send
+        Message</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 D & M Store. All rights reserved.</p>
+    <p style="margin-top: 5px;">
+      <a href="#about" style="color: #ddd; margin: 0 10px; text-decoration: none;">About</a> |
+      <a href="#contact" style="color: #ddd; margin: 0 10px; text-decoration: none;">Contact</a> |
+      <a href="#product-list-section" style="color: #ddd; margin: 0 10px; text-decoration: none;">Shop</a>
+    </p>
+  </footer>
+
+
+  <div id="contact-success-modal" class="modal">
+    <div class="modal-content">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+      </svg>
+      <h3>Success!</h3>
+      <p>Thank you for reaching out to us.</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>

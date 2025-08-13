@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart - D & M Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+  <div class="top-nav">
+    <div class="logo">🛍️ <strong>D & M Store</strong></div>
+
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+      ☰
+      </button>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <input type="text" id="search" placeholder="Search products..." />
+      <button onclick="searchProducts()">🔍</button>
+
+      <div class="user-info">
+        <img id="userPhoto" src="images/avatar.png" alt="User" class="user-photo">
+        <span id="userName" class="user-name"></span>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+
+      <div class="cart-icon-container">
+        <a href="cart.html" class="icon">🛒 <span id="cart-count">0</span></a>
+        
+        <div id="cart-preview" class="cart-preview">
+          <div id="cart-preview-items" class="cart-preview-items">
+            <p>Your cart is empty.</p>
+          </div>
+          <div class="cart-preview-footer">
+            <p class="total" id="cart-preview-total">Total: GH₵0</p>
+            <a href="cart.html" class="view-cart-btn">View Cart & Checkout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <div class="cart-page-container">
+    <h1>Your Shopping Cart</h1>
+    <div class="cart-content">
+      <div class="cart-items-list">
+        <ul id="cart-items"></ul>
+      </div>
+      <div class="order-summary-box">
+        <h2>Order Summary</h2>
+        <p>Total: GH₵<span id="total">0</span></p>
+        <button id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

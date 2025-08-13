@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - D and M Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Custom styles for the checkout page */
+    .checkout-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .checkout-form, .order-summary {
+      flex: 1;
+      min-width: 300px;
+    }
+    .checkout-form h2, .order-summary h2 {
+      margin-bottom: 20px;
+    }
+    .checkout-form input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .checkout-form button {
+      width: 100%;
+      padding: 12px;
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #summary-items {
+      list-style: none;
+      padding: 0;
+    }
+    #summary-items li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    #summary-total {
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-align: right;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="payment-success-modal" class="modal">
+    <div class="modal-content">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+      </svg>
+      <h3>Success!</h3>
+      <p>Thanks for shopping with us.</p>
+    </div>
+  </div>
+
+  <div class="checkout-container">
+    <div class="checkout-form">
+      <h2>Shipping and Payment</h2>
+      <form id="payment-form" onsubmit="event.preventDefault(); processPayment();">
+        <input type="text" placeholder="Full Name" required>
+        <input type="text" placeholder="Address" required>
+        <input type="tel" placeholder="Phone Number (e.g., 024 XXX XXXX)" required>
+        <input type="email" placeholder="Email Address" required>
+        <hr style="margin: 20px 0;">
+        <h4>Payment Details</h4>
+        <input type="text" placeholder="Mobile Money Number or Card Number" required>
+        <button type="submit">Pay Now</button>
+      </form>
+    </div>
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+      <ul id="summary-items">
+        </ul>
+      <p id="summary-total">Total: GH₵0</p>
+    </div>
+  </div>
+
+  <script>
+  // This script runs when the checkout page loads
+  document.addEventListener("DOMContentLoaded", () => {
+    const cart = JSON.parse(localStorage.getItem('shoppingCart'));
+    const summaryList = document.getElementById('summary-items');
+    const totalElement = document.getElementById('summary-total');
+    let total = 0;
+
+    if (cart && cart.length > 0) {
+      // Clear previous summary items
+      summaryList.innerHTML = ''; 
+
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        const subtotal = item.price * item.quantity;
+        
+        // NEW: Displays item name with quantity and the correct subtotal
+        li.innerHTML = `
+          <span>${item.name} (x${item.quantity})</span> 
+          <span>GH₵${subtotal.toFixed(2)}</span>
+        `;
+        summaryList.appendChild(li);
+
+        // NEW: Correctly adds the subtotal to the final total
+        total += subtotal; 
+      });
+
+      // Update the final total display
+      totalElement.textContent = `Total: GH₵${total.toFixed(2)}`;
+    } else {
+      summaryList.innerHTML = '<li>Your cart is empty.</li>';
+      totalElement.textContent = 'Total: GH₵0.00';
+    }
+  });
+
+  // This function runs when you click "Pay Now"
+  function processPayment() {
+    // Show the animated success message
+    const modal = document.getElementById('payment-success-modal');
+    modal.classList.add('show');
+
+    // Clear the cart from browser memory
+    localStorage.removeItem('shoppingCart');
+
+    // Redirect to home page after a 3-second delay
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 3000);
+  }
+</script>
+
+</body>
+
+</html>
